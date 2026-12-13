@@ -1,0 +1,84 @@
+{
+  "name": "star-it-bro",
+  "displayName": "star-it-bro",
+  "description": "Star files, folders, and projects in the Explorer sidebar",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "starFiles.star",
+        "title": "Star"
+      },
+      {
+        "command": "starFiles.unstar",
+        "title": "Unstar",
+        "icon": "$(star-full)"
+      },
+      {
+        "command": "starFiles.openItem",
+        "title": "Open Starred Item"
+      },
+      {
+        "command": "starFiles.clearMissing",
+        "title": "Clear Missing",
+        "icon": "$(clear-all)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "starFiles.star",
+          "when": "resource not in starFiles.starredUris",
+          "group": "2_workspace@1"
+        },
+        {
+          "command": "starFiles.unstar",
+          "when": "resource in starFiles.starredUris",
+          "group": "2_workspace@1"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "starFiles.clearMissing",
+          "when": "view == starredItems",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "starFiles.unstar",
+          "when": "view == starredItems",
+          "group": "inline"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "starredItems",
+          "name": "Starred"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.0"
+  }
+}
