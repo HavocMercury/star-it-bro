@@ -35,8 +35,6 @@ Copy `package.json` and the `out/` folder into your VS Code extensions directory
 Then reload VS Code (`Ctrl+Shift+P` → **Developer: Reload Window**).
 
 
-Enjoy!!
-
 ---
 
 ## Usage
